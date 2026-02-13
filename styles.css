@@ -1,0 +1,159 @@
+:root {
+  --bg: #050505;
+  --card: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.15);
+  --purple: #7f3cff;
+  --purple-soft: rgba(127, 60, 255, 0.4);
+  --text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.hidden { display: none; }
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(140, 71, 255, 0.18), transparent 40%),
+              radial-gradient(circle at 80% 70%, rgba(140, 71, 255, 0.14), transparent 35%),
+              #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+}
+
+.purple-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(155, 99, 255, 0.2), transparent 60%);
+  filter: blur(12px);
+  animation: pulse 2.6s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+.bat-logo {
+  width: min(220px, 72vw);
+  position: relative;
+  z-index: 2;
+}
+
+.loading-bar-wrap {
+  width: min(340px, 86vw);
+  height: 9px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.loading-bar {
+  width: 0;
+  height: 100%;
+  background: #fff;
+  border-radius: inherit;
+  transition: width .2s ease;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 18px 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: radial-gradient(circle at top right, rgba(127, 60, 255, 0.2), transparent 35%), #050505;
+}
+
+.glass {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.top-card {
+  padding: 14px;
+}
+
+h1 { margin: 0 0 4px; font-size: 22px; }
+h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
+
+.connect-area {
+  display: flex;
+  justify-content: center;
+}
+
+.connect-btn {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(130deg, #6a22ff, #9d6fff);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.connect-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.server-list, .plans { padding: 14px; }
+
+.servers {
+  display: grid;
+  gap: 10px;
+  font-weight: 600;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hint {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+}
+
+.secondary-btn, .plan-btn {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.secondary-btn { margin-bottom: 10px; }
+
+.plan-grid {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
