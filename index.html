@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAT VPN Mini App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div id="splash" class="splash-screen">
+    <div class="purple-glow"></div>
+    <img src="assets/bat.svg" alt="Bat VPN" class="bat-logo" />
+    <div class="loading-bar-wrap">
+      <div id="loadingBar" class="loading-bar"></div>
+    </div>
+  </div>
+
+  <main id="app" class="app hidden">
+    <header class="top-card glass">
+      <h1>BAT VPN</h1>
+      <p id="statusText">Статус: отключено</p>
+    </header>
+
+    <section class="connect-area">
+      <button id="connectBtn" class="connect-btn">Подключить ▶️</button>
+    </section>
+
+    <section class="server-list glass">
+      <h2>Выбрать список серверов</h2>
+      <div class="servers">
+        <label><input type="radio" name="server" value="🇳🇱 Нидерланды" checked> 1 — 🇳🇱 Нидерланды</label>
+        <label><input type="radio" name="server" value="🇩🇪 Германия"> 2 — 🇩🇪 Германия</label>
+        <label><input type="radio" name="server" value="🇬🇧 Великобритания"> 3 — 🇬🇧 Великобритания</label>
+        <label><input type="radio" name="server" value="🇹🇷 Турция"> 4 — 🇹🇷 Турция</label>
+      </div>
+      <p id="selectedServer" class="hint">Текущий сервер: 🇳🇱 Нидерланды</p>
+    </section>
+
+    <section class="plans glass">
+      <h2>Тарифы</h2>
+      <button id="startTrialBtn" class="secondary-btn">Взять пробный режим на 5 дней</button>
+      <p id="trialInfo" class="hint">Пробный режим не активирован.</p>
+
+      <div class="plan-grid">
+        <button class="plan-btn" data-plan="1m">1 месяц — 180 ₽</button>
+        <button class="plan-btn" data-plan="6m">6 месяцев (−5%) — 1 026 ₽</button>
+        <button class="plan-btn" data-plan="12m">1 год (−10%) — 1 944 ₽</button>
+      </div>
+      <p class="hint">После окончания пробного режима без активной подписки подключение будет заблокировано.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
